@@ -1,322 +1,80 @@
-<!DOCTYPE html><html><head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PaTHos Virtual Platform Documentation</title>
-    <!-- Tailwind CSS with production optimization -->
-    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2316a34a'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E"/>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-</head><body class="bg-gray-50">
-<main class="max-w-4xl mx-auto p-6">
-<div class="flex justify-between items-center border-b border-white/15 pb-4 mb-6">
-<h1 class="text-2xl font-bold">constellation-25</h1>
-<button onclick="m.style.display='flex';q.focus()" class="px-3 py-1.5 rounded bg-white/10 border border-white/20 text-xs">AI Prompt</button>
-</div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">add_agents.js</div><pre class="text-xs whitespace-pre-wrap opacity-80">// Missing 8 agents to add to server.js
-const missing = [
-  {id:18,name:&#x27;Vulcan&#x27;,role:&#x27;Proof-Stack / Validation&#x27;,status:&#x27;idle&#x27;},
-  {id:19,name:&#x27;Polaris&#x27;,role:&#x27;Biometric Auth / Build&#x27;,status:&#x27;active&#x27;},
-  {id:20,name:&#x27;Lyra&#x27;,role:&#x27;Marketplace&#x27;,status:&#x27;idle&#x27;},
-  {id:21,name:&#x27;Draco&#x27;,role:&#x27;Sovereign Protocol&#x27;,status:&#x27;active&#x27;},
-  {id:22,name:&#x27;Phoenix&#x27;,role:&#x27;Auto-Recovery&#x27;,status:&#x27;idle&#x27;},
-  {id:23,name:&#x27;Auriga&#x27;,role:&#x27;Auto-Recovery Backup&#x27;,status:&#x27;idle&#x27;},
-  {id:24,name:&#x27;Perseus&#x27;,role:&#x27;Network Perimeter&#x27;,status:&#x27;active&#x27;},
-  {id:25,name:&#x27;Quaoar&#x27;,role:&#x27;Zero-Trust Security&#x27;,status:&#x27;idle&#x27;},
-];
-console.log(JSON.stringify(missing, null, 2));
-</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">docker-start.sh</div><pre class="text-xs whitespace-pre-wrap opacity-80">#!/bin/bash
-cd /c25/pathos &amp;&amp; node server.js &amp;
-sleep 2
-jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token=&#x27;&#x27; &amp;
-echo &quot;PATHOS: http://localhost:3100&quot;
-echo &quot;JUPYTER: http://localhost:8888&quot;
-wait
-</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">package-lock.json</div><pre class="text-xs whitespace-pre-wrap opacity-80">{
-  &quot;name&quot;: &quot;pathos-os-server&quot;,
-  &quot;version&quot;: &quot;2026.1.0&quot;,
-  &quot;lockfileVersion&quot;: 3,
-  &quot;requires&quot;: true,
-  &quot;packages&quot;: {
-    &quot;&quot;: {
-      &quot;name&quot;: &quot;pathos-os-server&quot;,
-      &quot;version&quot;: &quot;2026.1.0&quot;,
-      &quot;dependencies&quot;: {
-        &quot;express&quot;: &quot;^4.18.2&quot;,
-        &quot;ws&quot;: &quot;^8.16.0&quot;
-      }
-    },
-    &quot;node_modules/accepts&quot;: {
-      &quot;version&quot;: &quot;1.3.8&quot;,
-      &quot;resolved&quot;: &quot;https://registry.npmjs.org/accepts/-/accepts-1.3.8.tgz&quot;,
-      &quot;integrity&quot;: &quot;sha512-PYAthTa2m2VKxuvSD3DPC/Gy+U+sOA1LAuT8mkmRuvw+NACSaeXEQ+NHcVF7rONl6qcaxV3Uuemwawk+7+SJLw==&quot;,
-      &quot;license&quot;: &quot;MIT&quot;,
-      &quot;dependencies&quot;: {
-        &quot;mime-types&quot;: &quot;~2.1.34&quot;,
-        &quot;negotiator&quot;: &quot;0.6.3&quot;
-      },
-      &quot;engines&quot;: {
-        &quot;node&quot;: &quot;&gt;= 0.6&quot;
-      }
-    },
-    &quot;node_modules/array-flatten&quot;: {
-      &quot;version&quot;: &quot;1.1.1&quot;,
-      &quot;resolved&quot;: &quot;https://registry.npmjs.org/array-flatten/-/array-flatten-1.1.1.tgz&quot;,
-      &quot;integrity&quot;: &quot;sha512-PCVAQswWemu6UdxsDFFX/+gVeYqKAod3D3UVm91jHwynguOwAvYPhx8nNlM++NqRcK6CxxpUafjmhIdKiHibqg==&quot;,
-      &quot;license&quot;: &quot;MIT&quot;
-    },
-    &quot;node_modules/body-parser&quot;: {
-      &quot;version&quot;: &quot;1.20.4&quot;,
-      &quot;resolved&quot;: &quot;https://registry.npmjs.org/body-parser/-/body-parser-1.20.4.tgz&quot;,
-      &quot;integrity&quot;: &quot;sha512-ZTgYYLMOXY9qKU/57FAo8F+HA2dGX7bqGc71txDRC1rS4frdFI5R7NhluHxH6M0YItAP0sHB4uqAOcYKxO6uGA==&quot;,
-      &quot;license&quot;: &quot;MIT&quot;,
-      &quot;dependencies&quot;: {
-        &quot;bytes&quot;: &quot;~3.1.2&quot;,
-        &quot;content-type&quot;: &quot;~1.0.5&quot;,
-        &quot;debug&quot;: &quot;2.6.9&quot;,
-        &quot;depd&quot;: &quot;2.0.0&quot;,
-        &quot;destroy&quot;: &quot;~1.2.0&quot;,
-        &quot;http-errors&quot;: &quot;~2.0.1&quot;,
-        &quot;iconv-lite&quot;: &quot;~0.4.24&quot;,
-        &quot;on-finished&quot;: &quot;~2.4.1&quot;,
-        &quot;qs&quot;: &quot;~6.14.0&quot;,
-        &quot;raw-body&quot;: &quot;~2.5.3&quot;,
-        &quot;type-is&quot;: &quot;~1.6.18&quot;,
-        &quot;unpipe&quot;: &quot;~1.0.0&quot;
-      },
-      &quot;engines&quot;: {
-        &quot;node&quot;: &quot;&gt;= 0.8&quot;,
-        &quot;npm&quot;: &quot;1.2.8000 || &gt;= 1.4.16&quot;
-      }
-    },
-    &quot;node_modules/bytes&quot;: {
-      &quot;version&quot;: &quot;3.1.2&quot;,
-      &quot;resolved&quot;: &quot;https://registry.npmjs.org/bytes/-/bytes-3.1.2.tgz&quot;,
-      &quot;integrity&quot;: &quot;sha512-/Nf7TyzTx6S3yRJObOAV7956r8cr2+Oj8AC5dt8wSP3BQAoeX58NoHyCU8P8zGkNXStjTSi6fzO6F0pBdcYbEg==&quot;,
-      &quot;license&quot;: &quot;MIT&quot;,
-      &quot;engines&quot;: {
-        &quot;node&quot;: &quot;&gt;= 0.8&quot;
-      }
-    },
-    &quot;node_modules/call-bind-apply-helpers&quot;: {
-      &quot;version&quot;: &quot;1.0.2&quot;,
-      &quot;resolved&quot;: &quot;https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz&quot;,
-      &quot;integrity&quot;: &quot;sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ==&quot;,
-      &quot;license&quot;: &quot;MIT&quot;,
-      &quot;dependencies&quot;: {
-        &quot;es-errors&quot;: &quot;^1.3.0&quot;,
-        &quot;function-bind&quot;: &quot;^1.1.2&quot;
-      },
-      &quot;engines&quot;: {
-        &quot;node&quot;: &quot;&gt;= 0.4&quot;
-      }
-    },
-    &quot;node_modules/call-bound&quot;: {
-      &quot;version&quot;: &quot;1.0.4&quot;,
-      &quot;resolved&quot;: &quot;https://registry.npmjs.org/call-bound/-/call-bound-1.0.4.tgz&quot;,
-      &quot;integrity&quot;: &quot;sha512-+ys997U96po4Kx/ABpBCqhA9EuxJaQWDQg7295H4hBphv3IZg0boBKuwYpt4YXp6MZ5AmZQnU/tyMTlRpaSejg==&quot;,
-      &quot;license&quot;: &quot;MIT&quot;,
-      &quot;dependencies&quot;: {
-        &quot;call-bind-apply-helpers&quot;: &quot;^1.0.2&quot;,
-        &quot;get-intrinsic&quot;: &quot;^1.3.0&quot;
-      },
-      &quot;engines&quot;: {
-        &quot;node&quot;: &quot;&gt;= 0.4&quot;
-      },
-      &quot;funding&quot;: {
-        &quot;url&quot;: &quot;https://github.com/sponsors/ljharb&quot;
-      }
-    },
-    &quot;node_modules/content-disposition&quot;: {
-      &quot;version&quot;: &quot;0.5.4&quot;,
-      &quot;resolved&quot;: &quot;https://registry.npmjs.org/content-disposition/-/content-disposition-0.5.4.tgz&quot;,
-      &quot;integrity&quot;: &quot;sha512-FveZTNuGw04cxlAiWbzi6zTAL/lhehaWbTtgluJh4/E95DqMwTmha3KZN1aAWA8cFIhHzMZUvLevkw5Rqk+tSQ==&quot;,
-      &quot;license&quot;: &quot;MIT&quot;,
-      &quot;dependencies&quot;: {
-        &quot;safe-buffer&quot;: &quot;5.2.1&quot;
-      },
-      &quot;engines&quot;: {
-        &quot;node&quot;: &quot;&gt;= 0.6&quot;
-      }
-    },
-    &quot;node_modules/content-type&quot;: {
-      &quot;version&quot;: &quot;1.0.5&quot;,
-      &quot;resolved&quot;: &quot;https://registry.npmjs.org/content-type/-/content-type-1.0.5.tgz&quot;,
-      &quot;integrity&quot;: &quot;sha512-nTjqfcBFEipKdXCv4YDQWCfmcLZKm81ldF0pAopTvyrFGVbcR6P/VAAd5G7N+0tTr8QqiU0tFadD6FK4NtJwOA==&quot;,
-      &quot;license&quot;: &quot;MIT&quot;,
-      &quot;engines&quot;: {
-        &quot;node&quot;: &quot;&gt;= 0.6&quot;
-      }
-    },
-    &quot;node_modules/cookie&quot;: {
-      &quot;version&quot;: &quot;0.7.2&quot;,
-      &quot;resolved&quot;: &quot;https://registry.npmjs.org/cookie/-/cookie-0.7.2.tgz&quot;,
-      &quot;integrity&quot;: &quot;sha512-yki5XnKuf750l50uGTllt6kKILY4nQ1eNIQatoXEByZ5dWgnKqbnqmTrBE5B4N7lrMJKQ2ytWMiTO2o0v6Ew/w==&quot;,
-      &quot;license&quot;: &quot;MIT&quot;,
-      &quot;engines&quot;: {
-        &quot;node&quot;: &quot;&gt;= 0.6&quot;
-      }
-    },
-    &quot;node_modules/cookie-signature&quot;: {
-      &quot;version&quot;: &quot;1.0.7&quot;,
-      &quot;resolved&quot;: &quot;https://registry.npmjs.org/cookie-signature/-/cookie-signature-1.0.7.tgz&quot;,
-      &quot;integrity&quot;: &quot;sha512-NXdYc3dLr47pBkpUCHtKSwIOQXLVn8dZEuywboCOJY/osA0wFSLlSawr3KN8qXJEyX66FcONTH8EIlVuK0yyFA==&quot;,
-      &quot;license&quot;: &quot;MIT&quot;
-    },
-    &quot;node_modules/debug&quot;: {
-      &quot;version&quot;: &quot;2.6.9&quot;,
-      &quot;resolved&quot;: &quot;https://registry.npmjs.org/debug/-/debug-2.6.9.tgz&quot;,
-      &quot;integrity&quot;: &quot;sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA==&quot;,
-      &quot;license&quot;: &quot;MIT&quot;,
-      &quot;dependencies&quot;: {
-        &quot;ms&quot;: &quot;2.0.0&quot;
-      }
-    },
-    &quot;node_modules/depd&quot;: {
-      &quot;version&quot;: &quot;2.0.0&quot;,
-      &quot;resolved&quot;: &quot;https://registry.npmjs.org/depd/-/depd-2.0.0.tgz&quot;,
-      &quot;i</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">package.json</div><pre class="text-xs whitespace-pre-wrap opacity-80">{
-  &quot;name&quot;: &quot;pathos-os-server&quot;,
-  &quot;version&quot;: &quot;2026.1.0&quot;,
-  &quot;description&quot;: &quot;PaTHos OS \u2014 Constellation25 Swarm Server&quot;,
-  &quot;main&quot;: &quot;server.js&quot;,
-  &quot;scripts&quot;: {
-    &quot;start&quot;: &quot;node server.js&quot;,
-    &quot;build&quot;: &quot;echo \&quot;server ready\&quot;&quot;
-  },
-  &quot;dependencies&quot;: {
-    &quot;express&quot;: &quot;^4.18.2&quot;,
-    &quot;ws&quot;: &quot;^8.16.0&quot;
-  }
-}</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">railway.json</div><pre class="text-xs whitespace-pre-wrap opacity-80">{
-  &quot;$schema&quot;: &quot;https://railway.app/railway.schema.json&quot;,
-  &quot;build&quot;: { &quot;builder&quot;: &quot;NIXPACKS&quot; },
-  &quot;deploy&quot;: { &quot;startCommand&quot;: &quot;npm start&quot; }
-}
-</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">server.js</div><pre class="text-xs whitespace-pre-wrap opacity-80">const http=require(&#x27;http&#x27;),fs=require(&#x27;fs&#x27;);
-const L=process.env.HOME+&#x27;/agent_logs&#x27;;
-if(!fs.existsSync(L))fs.mkdirSync(L,{recursive:true});
-const A=[
-[1,&#x27;Earth&#x27;,&#x27;Base ops&#x27;],[2,&#x27;Moon&#x27;,&#x27;Memory&#x27;],[3,&#x27;Sun&#x27;,&#x27;Optimize&#x27;],
-[4,&#x27;Mercury&#x27;,&#x27;Routing&#x27;],[5,&#x27;Venus&#x27;,&#x27;UI/UX&#x27;],[6,&#x27;Mars&#x27;,&#x27;Engineering&#x27;],
-[7,&#x27;Jupiter&#x27;,&#x27;Orchestrate&#x27;],[8,&#x27;Saturn&#x27;,&#x27;Data&#x27;],[9,&#x27;Uranus&#x27;,&#x27;R&amp;D&#x27;],
-[10,&#x27;Neptune&#x27;,&#x27;Compliance&#x27;],[11,&#x27;Cygnus&#x27;,&#x27;Patterns&#x27;],[12,&#x27;Orion&#x27;,&#x27;Content&#x27;],
-[13,&#x27;Andromeda&#x27;,&#x27;Media&#x27;],[14,&#x27;Pleiades&#x27;,&#x27;Distribution&#x27;],[15,&#x27;Sirius&#x27;,&#x27;CI/CD&#x27;],
-[16,&#x27;CanisMajor&#x27;,&#x27;Sovereignty&#x27;],[17,&#x27;Hydra&#x27;,&#x27;Pipelines&#x27;]
-];
-A.forEach(a=&gt;console.log(a[0]+&#x27;. &#x27;+a[1].padEnd(12)+a[2]));
-console.log(&#x27;PATHOS ONLINE | &#x27;+A.length+&#x27; agents | port 3100&#x27;);
-http.createServer((q,r)=&gt;{
-r.setHeader(&#x27;Content-Type&#x27;,&#x27;application/json&#x27;);
-r.end(JSON.stringify({status:&#x27;online&#x27;,agents:A.length}));
-}).listen(3100,&#x27;127.0.0.1&#x27;);
-fs.appendFileSync(L+&#x27;/pathos.log&#x27;,new Date().toISOString()+&#x27; ONLINE\n&#x27;);
-</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">vercel.json</div><pre class="text-xs whitespace-pre-wrap opacity-80">{&quot;version&quot;:2,&quot;rewrites&quot;:[{&quot;source&quot;:&quot;(.*)&quot;,&quot;destination&quot;:&quot;/index.html&quot;}]}
-</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">.aios/blueprint.md</div><pre class="text-xs whitespace-pre-wrap opacity-80"># AI OS Blueprint for Constellation25
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>constellation-25 | Constellation-25 &amp; AiMetaverse</title>
+  
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta http-equiv="refresh" content="0; url=https://docs.github.com/pages" />
+    <link rel="icon" type="image/x-icon" href="https://github.io/favicon.ico" />
+    <link type="text/css" href="https://github.io/css/pages.css" media="all" rel="stylesheet">
 
-Project:
-- Constellation25
-- Multi-agent platform
+    <!-- Begin Jekyll SEO tag v2.8.0 -->
 
-Primary agents:
-1. Earth structure
-2. Mars security
-3. Pallas CI/CD
-4. Nyx ML
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="GitHub Pages" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Websites for you and your projects, hosted directly from your GitHub repository. Just edit, push, and your changes are live." />
+<meta property="og:description" content="Websites for you and your projects, hosted directly from your GitHub repository. Just edit, push, and your changes are live." />
+<link rel="canonical" href="https://pages.github.com/" />
+<meta property="og:url" content="https://pages.github.com/" />
+<meta property="og:site_name" content="GitHub Pages" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="GitHub Pages" />
+<meta name="twitter:site" content="@github" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","description":"Websites for you and your projects, hosted directly from your GitHub repository. Just edit, push, and your changes are live.","headline":"GitHub Pages","name":"GitHub Pages","url":"https://pages.github.com/"}</script>
+<!-- End Jekyll SEO tag -->
 
-Operational loop:
-Plan -&gt; Reason -&gt; Tool -&gt; Validate -&gt; Repeat
+  
+  
+  <style>
+    .c25-topbar { position:sticky; top:0; z-index:999; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:12px 20px; background:rgba(7,10,20,0.9); backdrop-filter:blur(12px); border-bottom:1px solid rgba(148,163,184,0.18); }
+    .c25-topbar a { color:#e2e8f0; text-decoration:none; font-size:0.85rem; font-weight:600; padding:6px 12px; border-radius:8px; border:1px solid rgba(148,163,184,0.22); }
+    .c25-topbar a.btn-obs { background:#7c3aed; border-color:#7c3aed; color:#fff; }
+    .c25-topbar a.btn-grp { background:#0d9488; border-color:#0d9488; color:#fff; }
+    .c25-wrap { max-width:1080px; margin:0 auto; padding:2.2rem 1.25rem; }
+    .c25-box { background:rgba(15,23,42,0.82); border:1px solid rgba(148,163,184,0.18); border-radius:16px; padding:1.6rem; margin-bottom:1.25rem; }
+    .c25-badge { display:inline-block; padding:4px 12px; border-radius:999px; border:1px solid #38bdf8; color:#38bdf8; font-size:0.78rem; font-weight:600; margin-bottom:0.75rem; }
+    .c25-cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:1.1rem; }
+  </style>
+</head>
+<body>
+  <header class="c25-topbar">
+    <div><strong>CONSTELLATION-25</strong> <span style="color:#38bdf8;">// constellation-25</span></div>
+    <nav style="display:flex;flex-wrap:wrap;gap:8px;">
+      <a href="https://github.io" target="_blank">AiMetaverse Live</a>
+      <a class="btn-obs" href="https://github.ioconstellation-25&repo=FacePrintPay/constellation-25" target="_blank">Obsidian WebView &nearr;</a>
+      <a class="btn-grp" href="https://github.ioconstellation-25&repo=FacePrintPay/constellation-25" target="_blank">System Graph &nearr;</a>
+      <a href="canvas.html">AIOS Canvas</a>
+      <a href="sponsorship.html">Sponsorship</a>
+    </nav>
+  </header>
 
-Governance:
-- sandbox risky shell actions
-- require human approval for high-risk operations
-- keep memory, logs, and state audited
-- validate every tool invocation
-</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">.aios/manifest.json</div><pre class="text-xs whitespace-pre-wrap opacity-80">{
-  &quot;project&quot;: &quot;Constellation25&quot;,
-  &quot;tagline&quot;: &quot;Multi-agent platform&quot;,
-  &quot;ai_os&quot;: true,
-  &quot;layers&quot;: {
-    &quot;ui&quot;: [&quot;TypeScript&quot;, &quot;HTML&quot;, &quot;CSS&quot;],
-    &quot;orchestration&quot;: [&quot;Python&quot;, &quot;Agent loops&quot;, &quot;Memory&quot;, &quot;Model routing&quot;],
-    &quot;system_engine&quot;: [&quot;C++&quot;, &quot;Rust&quot;, &quot;Vector DB&quot;, &quot;LLM runtime&quot;],
-    &quot;kernel_core&quot;: [&quot;C&quot;, &quot;Assembly&quot;, &quot;HAL&quot;, &quot;MMU&quot;]
-  },
-  &quot;agents&quot;: [
-    &quot;Earth structure&quot;,
-    &quot;Mars security&quot;,
-    &quot;Pallas CI/CD&quot;,
-    &quot;Nyx ML&quot;
-  ]
-}
-</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">c25_sovereign_pack/C25_SOVEREIGN_MASTER.md</div><pre class="text-xs whitespace-pre-wrap opacity-80"># 🌌 C25 SOVEREIGN MASTER RECORD
-Generated: 2026-03-21 04:55:42
+  <main class="c25-wrap">
+    <section class="c25-box">
+      <div class="c25-badge">LAYER_2_DOMAIN_ENGINES &bull; Apache-2.0</div>
+      
+      <h1 style="margin:0.25rem 0 0.6rem;font-size:2rem;">constellation-25</h1>
+      <p style="opacity:0.88;font-size:1.05rem;line-height:1.6;">Sovereign AIOS module for FacePrintPay/constellation-25.</p>
+      <p style="font-size:0.9rem;opacity:0.8;"><strong>Repository:</strong> <code>FacePrintPay/constellation-25</code> &bull; <strong>Stack:</strong> <code>HTML • JS • Python • SQL</code></p>
+    </section>
 
-## Owner
-Cygel White | #MrGGTP | FacePrintPay Inc | Kre8tive Konceptz LLC
-
-## File Inventory
-| Type | Count |
-|------|-------|
-| Total files cataloged | 432,357 |
-| Sovereign files (TAR verified) | 1,083,570 |
-| HTML builds | 14,826 |
-| Python scripts | 5,398 |
-| Shell scripts | 15,166 |
-| Bard prior art logs | 46,193 |
-
-## Prior Art
-- **March 21, 2023** — Google Bard planetary agent sessions
-- 46193 logs SHA256 verified
-- Wayback Machine archived
-
-## 25 Agents
-Earth · Moon · Sun · Mercury · Venus · Mars · Jupiter · Saturn · Uranus · Neptune · Cygnus · Orion · Andromeda · Pleiades · Sirius · CanisMajor · Hydra · Apollo · Artemis · Titan · Vega · Draco · Lyra · Phoenix · Zenith
-
-## LLM Throttle Event
-2026-03-06 02:25:08 — ChatGPT + Claude + Grok + Qwen + Blackbox + Gemini throttled simultaneously
-
-## Competitor Evidence
-Warp.dev &quot;Oz&quot; — planetary orchestration, galaxy imagery, multi-model swarm — C25 prior art predates by 2+ years
-</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">c25_sovereign_pack/PRIOR_ART_ANALYSIS.md</div><pre class="text-xs whitespace-pre-wrap opacity-80">ERROR: HTTP Error 400: Bad Request</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">prompts/aios_core.md</div><pre class="text-xs whitespace-pre-wrap opacity-80"># AI OS Prompt Layer for Constellation25
-
-Operational directive:
-- Reason before action
-- Validate tool output
-- Maintain human approval for risky operations
-- Prefer modular solutions
-- Preserve memory and context integrity
-- Keep all state changes auditable
-</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">scripts/aios_bootstrap.sh</div><pre class="text-xs whitespace-pre-wrap opacity-80">#!/usr/bin/env bash
-set -euo pipefail
-
-echo &quot;AI OS bootstrap initiated for Constellation25&quot;
-echo &quot;Plan -&gt; Reason -&gt; Tool -&gt; Validate -&gt; Repeat&quot;
-</pre></div></main>
-<div id="m" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-<div class="w-full max-w-xl rounded-xl border border-white/20 bg-slate-950 p-4 flex flex-col gap-3 max-h-[80vh]">
-<div class="flex justify-between items-center border-b border-white/10 pb-2">
-<span class="font-bold text-sm">constellation-25 // AI Prompt</span>
-<button onclick="m.style.display='none'" class="text-xs px-2 py-1 border border-white/20 rounded">X</button>
-</div>
-<div id="log" class="overflow-y-auto text-xs space-y-2 min-h-[150px] opacity-90"><div>Prompt ready. Search codebase or ask about functions:</div></div>
-<div class="flex gap-2">
-<input id="q" autofocus onkeydown="if(event.key==='Enter')ask()" placeholder="Ask constellation-25..." class="flex-1 bg-black border border-white/20 rounded px-3 py-2 text-sm">
-<button onclick="ask()" class="bg-white text-black font-bold px-4 py-2 rounded text-sm">Send</button>
-</div></div></div>
-<script id="db" type="application/json">[{"path": "add_agents.js", "content": "// Missing 8 agents to add to server.js\nconst missing = [\n  {id:18,name:'Vulcan',role:'Proof-Stack / Validation',status:'idle'},\n  {id:19,name:'Polaris',role:'Biometric Auth / Build',status:'active'},\n  {id:20,name:'Lyra',role:'Marketplace',status:'idle'},\n  {id:21,name:'Draco',role:'Sovereign Protocol',status:'active'},\n  {id:22,name:'Phoenix',role:'Auto-Recovery',status:'idle'},\n  {id:23,name:'Auriga',role:'Auto-Recovery Backup',status:'idle'},\n  {id:24,name:'Perseus',role:'Network Perimeter',status:'active'},\n  {id:25,name:'Quaoar',role:'Zero-Trust Security',status:'idle'},\n];\nconsole.log(JSON.stringify(missing, null, 2));\n"}, {"path": "docker-start.sh", "content": "#!/bin/bash\ncd /c25/pathos && node server.js &\nsleep 2\njupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token='' &\necho \"PATHOS: http://localhost:3100\"\necho \"JUPYTER: http://localhost:8888\"\nwait\n"}, {"path": "package-lock.json", "content": "{\n  \"name\": \"pathos-os-server\",\n  \"version\": \"2026.1.0\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"packages\": {\n    \"\": {\n      \"name\": \"pathos-os-server\",\n      \"version\": \"2026.1.0\",\n      \"dependencies\": {\n        \"express\": \"^4.18.2\",\n        \"ws\": \"^8.16.0\"\n      }\n    },\n    \"node_modules/accepts\": {\n      \"version\": \"1.3.8\",\n      \"resolved\": \"https://registry.npmjs.org/accepts/-/accepts-1.3.8.tgz\",\n      \"integrity\": \"sha512-PYAthTa2m2VKxuvSD3DPC/Gy+U+sOA1LAuT8mkmRuvw+NACSaeXEQ+NHcVF7rONl6qcaxV3Uuemwawk+7+SJLw==\",\n      \"license\": \"MIT\",\n      \"dependencies\": {\n        \"mime-types\": \"~2.1.34\",\n        \"negotiator\": \"0.6.3\"\n      },\n      \"engines\": {\n        \"node\": \">= 0.6\"\n      }\n    },\n    \"node_modules/array-flatten\": {\n      \"version\": \"1.1.1\",\n      \"resolved\": \"https://registry.npmjs.org/array-flatten/-/array-flatten-1.1.1.tgz\",\n      \"integrity\": \"sha512-PCVAQswWemu6UdxsDFFX/+gVeYqKAod3D3UVm91jHwynguOwAvYPhx8nNlM++NqRcK6CxxpUafjmhIdKiHibqg==\",\n      \"license\": \"MIT\"\n    },\n    \"node_modules/body-parser\": {\n      \"version\": \"1.20.4\",\n      \"resolved\": \"https://registry.npmjs.org/body-parser/-/body-parser-1.20.4.tgz\",\n      \"integrity\": \"sha512-ZTgYYLMOXY9qKU/57FAo8F+HA2dGX7bqGc71txDRC1rS4frdFI5R7NhluHxH6M0YItAP0sHB4uqAOcYKxO6uGA==\",\n      \"license\": \"MIT\",\n      \"dependencies\": {\n        \"bytes\": \"~3.1.2\",\n        \"content-type\": \"~1.0.5\",\n        \"debug\": \"2.6.9\",\n        \"depd\": \"2.0.0\",\n        \"destroy\": \"~1.2.0\",\n        \"http-errors\": \"~2.0.1\",\n        \"iconv-lite\": \"~0.4.24\",\n        \"on-finished\": \"~2.4.1\",\n        \"qs\": \"~6.14.0\",\n        \"raw-body\": \"~2.5.3\",\n        \"type-is\": \"~1.6.18\",\n        \"unpipe\": \"~1.0.0\"\n      },\n      \"engines\": {\n        \"node\": \">= 0.8\",\n        \"npm\": \"1.2.8000 || >= 1.4.16\"\n      }\n    },\n    \"node_modules/bytes\": {\n      \"version\": \"3.1.2\",\n      \"resolved\": \"https://registry.npmjs.org/bytes/-/bytes-3.1.2.tgz\",\n      \"integrity\": \"sha512-/Nf7TyzTx6S3yRJObOAV7956r8cr2+Oj8AC5dt8wSP3BQAoeX58NoHyCU8P8zGkNXStjTSi6fzO6F0pBdcYbEg==\",\n      \"license\": \"MIT\",\n      \"engines\": {\n        \"node\": \">= 0.8\"\n      }\n    },\n    \"node_modules/call-bind-apply-helpers\": {\n      \"version\": \"1.0.2\",\n      \"resolved\": \"https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz\",\n      \"integrity\": \"sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ==\",\n      \"license\": \"MIT\",\n      \"dependencies\": {\n        \"es-errors\": \"^1.3.0\",\n        \"function-bind\": \"^1.1.2\"\n      },\n      \"engines\": {\n        \"node\": \">= 0.4\"\n      }\n    },\n    \"node_modules/call-bound\": {\n      \"version\": \"1.0.4\",\n      \"resolved\": \"https://registry.npmjs.org/call-bound/-/call-bound-1.0.4.tgz\",\n      \"integrity\": \"sha512-+ys997U96po4Kx/ABpBCqhA9EuxJaQWDQg7295H4hBphv3IZg0boBKuwYpt4YXp6MZ5AmZQnU/tyMTlRpaSejg==\",\n      \"license\": \"MIT\",\n      \"dependencies\": {\n        \"call-bind-apply-helpers\": \"^1.0.2\",\n        \"get-intrinsic\": \"^1.3.0\"\n      },\n      \"engines\": {\n        \"node\": \">= 0.4\"\n      },\n      \"funding\": {\n        \"url\": \"https://github.com/sponsors/ljharb\"\n      }\n    },\n    \"node_modules/content-disposition\": {\n      \"version\": \"0.5.4\",\n      \"resolved\": \"https://registry.npmjs.org/content-disposition/-/content-disposition-0.5.4.tgz\",\n      \"integrity\": \"sha512-FveZTNuGw04cxlAiWbzi6zTAL/lhehaWbTtgluJh4/E95DqMwTmha3KZN1aAWA8cFIhHzMZUvLevkw5Rqk+tSQ==\",\n      \"license\": \"MIT\",\n      \"dependencies\": {\n        \"safe-buffer\": \"5.2.1\"\n      },\n      \"engines\": {\n        \"node\": \">= 0.6\"\n      }\n    },\n    \"node_modules/content-type\": {\n      \"version\": \"1.0.5\",\n      \"resolved\": \"https://registry.npmjs.org/content-type/-/content-type-1.0.5.tgz\",\n      \"integrity\": \"sha512-nTjqfcBFEipKdXCv4YDQWCfmcLZKm81ldF0pAopTvyrFGVbcR6P/VAAd5G7N+0tTr8QqiU0tFadD6FK4NtJwOA==\",\n      \"license\": \"MIT\",\n      \"engines\": {\n        \"node\": \">= 0.6\"\n      }\n    },\n    \"node_modules/cookie\": {\n      \"version\": \"0.7.2\",\n      \"resolved\": \"https://registry.npmjs.org/cookie/-/cookie-0.7.2.tgz\",\n      \"integrity\": \"sha512-yki5XnKuf750l50uGTllt6kKILY4nQ1eNIQatoXEByZ5dWgnKqbnqmTrBE5B4N7lrMJKQ2ytWMiTO2o0v6Ew/w==\",\n      \"license\": \"MIT\",\n      \"engines\": {\n        \"node\": \">= 0.6\"\n      }\n    },\n    \"node_modules/cookie-signature\": {\n      \"version\": \"1.0.7\",\n      \"resolved\": \"https://registry.npmjs.org/cookie-signature/-/cookie-signature-1.0.7.tgz\",\n      \"integrity\": \"sha512-NXdYc3dLr47pBkpUCHtKSwIOQXLVn8dZEuywboCOJY/osA0wFSLlSawr3KN8qXJEyX66FcONTH8EIlVuK0yyFA==\",\n      \"license\": \"MIT\"\n    },\n    \"node_modules/debug\": {\n      \"version\": \"2.6.9\",\n      \"resolved\": \"https://registry.npmjs.org/debug/-/debug-2.6.9.tgz\",\n      \"integrity\": \"sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA==\",\n      \"license\": \"MIT\",\n      \"dependencies\": {\n        \"ms\": \"2.0.0\"\n      }\n    },\n    \"node_modules/depd\": {\n      \"version\": \"2.0.0\",\n      \"resolved\": \"https://registry.npmjs.org/depd/-/depd-2.0.0.tgz\",\n      \"i"}, {"path": "package.json", "content": "{\n  \"name\": \"pathos-os-server\",\n  \"version\": \"2026.1.0\",\n  \"description\": \"PaTHos OS \\u2014 Constellation25 Swarm Server\",\n  \"main\": \"server.js\",\n  \"scripts\": {\n    \"start\": \"node server.js\",\n    \"build\": \"echo \\\"server ready\\\"\"\n  },\n  \"dependencies\": {\n    \"express\": \"^4.18.2\",\n    \"ws\": \"^8.16.0\"\n  }\n}"}, {"path": "railway.json", "content": "{\n  \"$schema\": \"https://railway.app/railway.schema.json\",\n  \"build\": { \"builder\": \"NIXPACKS\" },\n  \"deploy\": { \"startCommand\": \"npm start\" }\n}\n"}, {"path": "server.js", "content": "const http=require('http'),fs=require('fs');\nconst L=process.env.HOME+'/agent_logs';\nif(!fs.existsSync(L))fs.mkdirSync(L,{recursive:true});\nconst A=[\n[1,'Earth','Base ops'],[2,'Moon','Memory'],[3,'Sun','Optimize'],\n[4,'Mercury','Routing'],[5,'Venus','UI/UX'],[6,'Mars','Engineering'],\n[7,'Jupiter','Orchestrate'],[8,'Saturn','Data'],[9,'Uranus','R&D'],\n[10,'Neptune','Compliance'],[11,'Cygnus','Patterns'],[12,'Orion','Content'],\n[13,'Andromeda','Media'],[14,'Pleiades','Distribution'],[15,'Sirius','CI/CD'],\n[16,'CanisMajor','Sovereignty'],[17,'Hydra','Pipelines']\n];\nA.forEach(a=>console.log(a[0]+'. '+a[1].padEnd(12)+a[2]));\nconsole.log('PATHOS ONLINE | '+A.length+' agents | port 3100');\nhttp.createServer((q,r)=>{\nr.setHeader('Content-Type','application/json');\nr.end(JSON.stringify({status:'online',agents:A.length}));\n}).listen(3100,'127.0.0.1');\nfs.appendFileSync(L+'/pathos.log',new Date().toISOString()+' ONLINE\\n');\n"}, {"path": "vercel.json", "content": "{\"version\":2,\"rewrites\":[{\"source\":\"(.*)\",\"destination\":\"/index.html\"}]}\n"}, {"path": ".aios/blueprint.md", "content": "# AI OS Blueprint for Constellation25\n\nProject:\n- Constellation25\n- Multi-agent platform\n\nPrimary agents:\n1. Earth structure\n2. Mars security\n3. Pallas CI/CD\n4. Nyx ML\n\nOperational loop:\nPlan -> Reason -> Tool -> Validate -> Repeat\n\nGovernance:\n- sandbox risky shell actions\n- require human approval for high-risk operations\n- keep memory, logs, and state audited\n- validate every tool invocation\n"}, {"path": ".aios/manifest.json", "content": "{\n  \"project\": \"Constellation25\",\n  \"tagline\": \"Multi-agent platform\",\n  \"ai_os\": true,\n  \"layers\": {\n    \"ui\": [\"TypeScript\", \"HTML\", \"CSS\"],\n    \"orchestration\": [\"Python\", \"Agent loops\", \"Memory\", \"Model routing\"],\n    \"system_engine\": [\"C++\", \"Rust\", \"Vector DB\", \"LLM runtime\"],\n    \"kernel_core\": [\"C\", \"Assembly\", \"HAL\", \"MMU\"]\n  },\n  \"agents\": [\n    \"Earth structure\",\n    \"Mars security\",\n    \"Pallas CI/CD\",\n    \"Nyx ML\"\n  ]\n}\n"}, {"path": "c25_sovereign_pack/C25_SOVEREIGN_MASTER.md", "content": "# \ud83c\udf0c C25 SOVEREIGN MASTER RECORD\nGenerated: 2026-03-21 04:55:42\n\n## Owner\nCygel White | #MrGGTP | FacePrintPay Inc | Kre8tive Konceptz LLC\n\n## File Inventory\n| Type | Count |\n|------|-------|\n| Total files cataloged | 432,357 |\n| Sovereign files (TAR verified) | 1,083,570 |\n| HTML builds | 14,826 |\n| Python scripts | 5,398 |\n| Shell scripts | 15,166 |\n| Bard prior art logs | 46,193 |\n\n## Prior Art\n- **March 21, 2023** \u2014 Google Bard planetary agent sessions\n- 46193 logs SHA256 verified\n- Wayback Machine archived\n\n## 25 Agents\nEarth \u00b7 Moon \u00b7 Sun \u00b7 Mercury \u00b7 Venus \u00b7 Mars \u00b7 Jupiter \u00b7 Saturn \u00b7 Uranus \u00b7 Neptune \u00b7 Cygnus \u00b7 Orion \u00b7 Andromeda \u00b7 Pleiades \u00b7 Sirius \u00b7 CanisMajor \u00b7 Hydra \u00b7 Apollo \u00b7 Artemis \u00b7 Titan \u00b7 Vega \u00b7 Draco \u00b7 Lyra \u00b7 Phoenix \u00b7 Zenith\n\n## LLM Throttle Event\n2026-03-06 02:25:08 \u2014 ChatGPT + Claude + Grok + Qwen + Blackbox + Gemini throttled simultaneously\n\n## Competitor Evidence\nWarp.dev \"Oz\" \u2014 planetary orchestration, galaxy imagery, multi-model swarm \u2014 C25 prior art predates by 2+ years\n"}, {"path": "c25_sovereign_pack/PRIOR_ART_ANALYSIS.md", "content": "ERROR: HTTP Error 400: Bad Request"}, {"path": "prompts/aios_core.md", "content": "# AI OS Prompt Layer for Constellation25\n\nOperational directive:\n- Reason before action\n- Validate tool output\n- Maintain human approval for risky operations\n- Prefer modular solutions\n- Preserve memory and context integrity\n- Keep all state changes auditable\n"}, {"path": "scripts/aios_bootstrap.sh", "content": "#!/usr/bin/env bash\nset -euo pipefail\n\necho \"AI OS bootstrap initiated for Constellation25\"\necho \"Plan -> Reason -> Tool -> Validate -> Repeat\"\n"}]</script>
-<script>
-const DB=JSON.parse(db.textContent);q.focus();
-function ask(){const v=q.value.trim();if(!v)return;q.value='';log.innerHTML+=`<div class="p-2 bg-white/10 rounded"><b>You:</b> ${v}</div>`;const h=DB.filter(f=>f.path.toLowerCase().includes(v.toLowerCase())||f.content.toLowerCase().includes(v.toLowerCase()));log.innerHTML+=`<div class="p-2 bg-white/5 rounded whitespace-pre-wrap">${h.length?h.slice(0,2).map(x=>x.path+':\n'+x.content.slice(0,400)).join('\n\n'):'Files: '+DB.map(x=>x.path).join(', ')}</div>`;log.scrollTop=log.scrollHeight;}
-</script></body></html>
+    <div class="c25-cols">
+      <section class="c25-box">
+        <h2 style="margin-top:0;font-size:1.15rem;color:#38bdf8;">Node Purpose &amp; End-User Context</h2>
+        <p style="opacity:0.85;font-size:0.93rem;line-height:1.55;">Provides verified web portal, API endpoints, and AIOS mesh integration for constellation-25.</p>
+      </section>
+      <section class="c25-box">
+        <h2 style="margin-top:0;font-size:1.15rem;color:#38bdf8;">Chained Runtime &amp; Manifests</h2>
+        <p style="font-size:0.88rem;line-height:1.65;">
+          <strong>Entrypoint Chain:</strong> <code>./entrypoint_chain.sh</code><br/>
+          <strong>Control Plane:</strong> <code>.aios/manifest.json</code> &bull; <code>BUILD_MANIFEST.json</code><br/>
+          <strong>Notebook:</strong> <code>notebooks/constellation-25_aios.ipynb</code>
+        </p>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
