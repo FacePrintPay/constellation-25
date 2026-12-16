@@ -13,3 +13,5 @@
 - c25_sovereign_pack/PRIOR_ART_ANALYSIS.md
 - prompts/aios_core.md
 - scripts/aios_bootstrap.sh
+## Parental Context
+- [How the AiMetaverse Came to Life](https://aimetaverse.cloud) (`.aios/parental_context.json`)
