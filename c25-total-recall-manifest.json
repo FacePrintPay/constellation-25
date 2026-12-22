@@ -1,0 +1,25 @@
+{
+  "repo": "FacePrintPay/constellation-25",
+  "stack": [
+    ".json(6)",
+    ".md(5)",
+    ".html(5)",
+    ".yml(4)"
+  ],
+  "what_it_does": "25 specialize autonomous DevOps Orchestration",
+  "file_count": 31,
+  "gh_pages_url": "https://faceprintpay.github.io/constellation-25/",
+  "total_recall_matches": [
+    "recovered://ALL-FILES/downloads/Analysis_of_the_Constellation25_Gamma_End-to-End_U.md",
+    "recovered://ALL-FILES/downloads/CONSTELLATION25_GAMMA_End-to-End_User_Flow (1).md",
+    "recovered://ALL-FILES/downloads/CONSTELLATION25_GAMMA_End-to-End_User_Flow.md",
+    "recovered://ALL-FILES/internal_storage/Download/Analysis_of_the_Constellation25_Gamma_End-to-End_U.md",
+    "recovered://ALL-FILES/internal_storage/Download/CONSTELLATION25_GAMMA_End-to-End_User_Flow (1).md",
+    "recovered://ALL-FILES/internal_storage/Download/CONSTELLATION25_GAMMA_End-to-End_User_Flow.md",
+    "recovered://ALL-FILES/termux_home/c25-VERIFIED-BACKEND/d40f4_sovereign_recovery/corpus/corpus/c25-constellation-25/README.md",
+    "recovered://ALL-FILES/termux_home/c25-VERIFIED-BACKEND/d40f4_sovereign_recovery/corpus/corpus/c25-constellation25-swarm/README.md",
+    "recovered://ALL-FILES/termux_home/c25-VERIFIED-BACKEND/d40f4_sovereign_recovery/corpus/corpus/c25-constellation25/README.md",
+    "recovered://ALL-FILES/termux_home/c25-builds/constellation25/README.md"
+  ],
+  "synced_at": "2026-12-21T21:23:07.162440"
+}
